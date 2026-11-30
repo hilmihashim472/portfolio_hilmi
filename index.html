@@ -1,20 +1,205 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./logo.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hilmi Hashim | Portfolio</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hilmi Hashim | Full Stack Developer</title>
+    <meta name="description" content="Hilmi Hashim - Full Stack Developer and Information Technology graduate from Universiti Teknologi MARA. Portfolio, experience, projects and an explorable RPG version of the portfolio." />
+    <meta name="theme-color" content="#0b1020" />
+    <meta property="og:title" content="Hilmi Hashim | Full Stack Developer" />
+    <meta property="og:description" content="Portfolio of Hilmi Hashim, with an explorable RPG version built in vanilla JavaScript." />
+    <meta property="og:image" content="./assets/img/rpg-preview.png" />
+    <link rel="icon" type="image/png" href="./assets/img/avatar.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500&display=swap"
-      rel="stylesheet"
-    />
-    <script type="module" crossorigin src="/portfolio_hilmi/assets/index-BsbRjFr4.js"></script>
-    <link rel="stylesheet" crossorigin href="/portfolio_hilmi/assets/index-BZL_RQKO.css">
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/style.css" />
+    <script type="module" src="./js/main.js"></script>
   </head>
   <body>
-    <div id="root"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-github" viewBox="0 0 24 24"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.24 2.75.12 3.04.74.8 1.18 1.82 1.18 3.08 0 4.41-2.69 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></symbol>
+      <symbol id="i-linkedin" viewBox="0 0 24 24"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5h18v11H3zM3.5 7l8.5 6.5L20.5 7"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></symbol>
+      <symbol id="i-external" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M7 17 17 7M8 7h9v9"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M6 7h12a4 4 0 0 1 4 4v1.5a4 4 0 0 1-7 2.65L14 14h-4l-1 1.15A4 4 0 0 1 2 12.5V11a4 4 0 0 1 4-4Z"/><path stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M7.5 9.5v3M6 11h3"/><circle cx="16" cy="10" r="1" fill="currentColor"/><circle cx="18" cy="12" r="1" fill="currentColor"/></symbol>
+      <symbol id="i-menu" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M4 7h16M4 12h16M4 17h16"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 13.8 7 22l5-3 5 3-1.5-8.2"/></g></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5M22 9v6"/></g></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></g></symbol>
+    </svg>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="nav" id="top">
+      <div class="nav__inner container">
+        <a class="brand" href="#top" aria-label="Hilmi Hashim, back to top">
+          <img src="./assets/img/avatar.png" alt="" width="32" height="32" />
+          <span>Hilmi Hashim</span>
+        </a>
+        <nav class="nav__links" id="nav-links" aria-label="Primary">
+          <a href="#about">About</a>
+          <a href="#experience">Experience</a>
+          <a href="#skills">Skills</a>
+          <a href="#projects">Projects</a>
+          <a href="#contact">Contact</a>
+          <a class="btn btn--small btn--gold nav__rpg" href="./rpg/">
+            <svg class="icon"><use href="#i-play"/></svg>
+            Play the RPG
+          </a>
+        </nav>
+        <button class="nav__toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+          <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="container hero__grid">
+          <div class="hero__copy">
+            <p class="eyebrow reveal"><span class="dot"></span>Full Stack Developer</p>
+            <h1 class="hero__title reveal">
+              Building dependable software, from the <em>database</em> to the <em>interface</em>.
+            </h1>
+            <p class="hero__lede reveal" data-bind="summary"></p>
+            <div class="hero__actions reveal">
+              <a class="btn btn--gold" href="#projects">View projects <svg class="icon"><use href="#i-arrow"/></svg></a>
+              <a class="btn btn--ghost" href="./rpg/"><svg class="icon"><use href="#i-play"/></svg> Explore as a game</a>
+            </div>
+            <ul class="hero__meta reveal">
+              <li><svg class="icon"><use href="#i-cap"/></svg>B.IT (Hons.), UiTM</li>
+              <li><svg class="icon"><use href="#i-award"/></svg>Dean's List</li>
+              <li class="hero__social">
+                <a data-href="github" aria-label="GitHub"><svg class="icon"><use href="#i-github"/></svg></a>
+                <a data-href="linkedin" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+                <a data-href="mailto" aria-label="Email"><svg class="icon"><use href="#i-mail"/></svg></a>
+              </li>
+            </ul>
+          </div>
+          <div class="hero__visual reveal">
+            <div class="hero__ring" aria-hidden="true"></div>
+            <div class="hero__ring hero__ring--2" aria-hidden="true"></div>
+            <img class="hero__photo" src="./assets/img/profile.webp" alt="Hilmi Hashim at his UiTM graduation, holding his scroll and a bouquet" width="1004" height="2200" />
+            <div class="float-card float-card--a">
+              <span class="float-card__k">Latest role</span>
+              <span class="float-card__v">Support Engineer, Hatio SEA</span>
+            </div>
+            <div class="float-card float-card--b">
+              <span class="float-card__num">40%</span>
+              <span class="float-card__v">less manual support time with n8n + OpenAI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="about">
+        <div class="container about">
+          <div class="section__head reveal">
+            <p class="kicker">01 / About</p>
+            <h2>Engineer by training, developer by choice.</h2>
+          </div>
+          <div class="about__body reveal" data-list="about"></div>
+          <div class="stats" data-list="stats"></div>
+        </div>
+      </section>
+
+      <section class="section" id="experience">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="kicker">02 / Experience</p>
+            <h2>Where I've worked.</h2>
+          </div>
+          <ol class="timeline" data-list="experience"></ol>
+        </div>
+      </section>
+
+      <section class="section section--tint" id="education">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="kicker">03 / Education</p>
+            <h2>Where I learned.</h2>
+          </div>
+          <div class="edu" data-list="education"></div>
+        </div>
+      </section>
+
+      <section class="section" id="skills">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="kicker">04 / Skills</p>
+            <h2>Tools I reach for.</h2>
+          </div>
+          <div class="skills" data-list="skills"></div>
+        </div>
+      </section>
+
+      <section class="section" id="projects">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="kicker">05 / Projects</p>
+            <h2>Selected work.</h2>
+          </div>
+          <div class="projects" data-list="projects"></div>
+        </div>
+      </section>
+
+      <section class="section section--tint" id="achievements">
+        <div class="container">
+          <div class="section__head reveal">
+            <p class="kicker">06 / Recognition</p>
+            <h2>Achievements.</h2>
+          </div>
+          <div class="awards" data-list="achievements"></div>
+        </div>
+      </section>
+
+      <section class="section contact" id="contact">
+        <div class="container contact__grid">
+          <div class="reveal">
+            <p class="kicker">07 / Contact</p>
+            <h2 class="contact__title">Have a project in mind, or just want to say hi?</h2>
+            <p class="contact__lede">I'm open to new roles, freelance work and collaborations. The fastest way to reach me is email.</p>
+            <div class="contact__email">
+              <a class="btn btn--gold" data-href="mailto"><svg class="icon"><use href="#i-mail"/></svg><span data-bind="email"></span></a>
+              <button class="btn btn--ghost btn--icon" id="copy-email" type="button" aria-label="Copy email address">
+                <svg class="icon"><use href="#i-copy"/></svg>
+              </button>
+              <span class="copy-note" id="copy-note" role="status"></span>
+            </div>
+            <div class="contact__links">
+              <a data-href="github"><svg class="icon"><use href="#i-github"/></svg>GitHub</a>
+              <a data-href="linkedin"><svg class="icon"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            </div>
+          </div>
+          <form class="form reveal" id="contact-form" novalidate>
+            <label>
+              <span>Name</span>
+              <input name="name" autocomplete="name" required placeholder="Your name" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input name="email" type="email" autocomplete="email" required placeholder="you@example.com" />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea name="message" rows="5" required placeholder="Tell me a little about what you have in mind"></textarea>
+            </label>
+            <button class="btn btn--gold btn--block" type="submit">Send message <svg class="icon"><use href="#i-arrow"/></svg></button>
+            <p class="form__note" id="form-note">Opens your email app with the message ready to send.</p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <span>&copy; <span id="year"></span> Hilmi Hashim</span>
+        <a href="#top">Back to top</a>
+      </div>
+    </footer>
   </body>
 </html>

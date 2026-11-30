@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Hilmi Village | Interactive Portfolio</title>
+    <meta name="description" content="Explore Hilmi Hashim's portfolio as a small pixel-art village. Built from scratch in vanilla JavaScript." />
+    <meta name="theme-color" content="#0b1020" />
+    <link rel="icon" type="image/png" href="../assets/img/avatar.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./game.css" />
+    <script type="module" src="./game.js"></script>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="i-map" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2zM9 4v14M15 6v14"/></symbol>
+      <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14"/></g><circle cx="12" cy="17.2" r="1.2" fill="currentColor"/></symbol>
+      <symbol id="i-exit" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></symbol>
+    </svg>
+
+    <canvas id="game" tabindex="-1" aria-label="Hilmi Village. Use the arrow keys or WASD to walk, E to interact, M for the map."></canvas>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <header class="hud" id="hud" hidden>
+      <section class="quest" id="quest" aria-label="Exploration progress">
+        <button class="quest__head" id="quest-toggle" type="button" aria-expanded="true" aria-controls="quest-list">
+          <span class="quest__title">Explore the village</span>
+          <span class="quest__count" id="quest-count">0 / 7</span>
+          <span class="quest__chev" aria-hidden="true"></span>
+        </button>
+        <div class="quest__bar"><span id="quest-bar"></span></div>
+        <ol class="quest__list" id="quest-list"></ol>
+        <p class="quest__done">All places discovered</p>
+      </section>
+      <nav class="hud__btns" aria-label="Game menu">
+        <button class="hbtn" id="btn-map" type="button" title="Map (M)"><svg><use href="#i-map"/></svg><span>Map</span></button>
+        <button class="hbtn" id="btn-help" type="button" title="Controls (H)"><svg><use href="#i-help"/></svg><span>Help</span></button>
+        <a class="hbtn" href="../" title="Back to the portfolio"><svg><use href="#i-exit"/></svg><span>Exit</span></a>
+      </nav>
+    </header>
+
+    <div class="prompt" id="prompt" hidden><kbd class="prompt__key">E</kbd><span id="prompt-text"></span></div>
+
+    <div class="dialog" id="dialog" hidden aria-live="polite">
+      <div class="dialog__name" id="dialog-name"></div>
+      <p class="dialog__text" id="dialog-text"></p>
+      <div class="dialog__more"><span id="dialog-more">Next</span><i aria-hidden="true"></i></div>
+    </div>
+
+    <div class="modal" id="panel" hidden role="dialog" aria-modal="true" aria-labelledby="panel-title">
+      <div class="window">
+        <header class="window__head">
+          <img class="window__icon" id="panel-icon" alt="" width="40" height="40" />
+          <div>
+            <p class="window__kicker" id="panel-kicker"></p>
+            <h2 class="window__title" id="panel-title"></h2>
+          </div>
+          <button class="window__close" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="window__body" id="panel-body"></div>
+        <footer class="window__foot">
+          <span class="hide-touch"><kbd>Esc</kbd> to keep exploring</span>
+          <a id="panel-link" href="../">View on the main site</a>
+        </footer>
+      </div>
+    </div>
+
+    <div class="modal" id="mapview" hidden role="dialog" aria-modal="true" aria-labelledby="map-title">
+      <div class="window window--map">
+        <header class="window__head">
+          <div>
+            <p class="window__kicker">Fast travel</p>
+            <h2 class="window__title" id="map-title">Village Map</h2>
+          </div>
+          <button class="window__close" type="button" aria-label="Close map"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="map">
+          <canvas id="map-canvas" class="map__canvas" aria-label="Map of the village"></canvas>
+          <ol class="map__list" id="map-list"></ol>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal" id="help" hidden role="dialog" aria-modal="true" aria-labelledby="help-title">
+      <div class="window window--help">
+        <header class="window__head">
+          <div>
+            <p class="window__kicker">How to play</p>
+            <h2 class="window__title" id="help-title">Controls</h2>
+          </div>
+          <button class="window__close" type="button" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+        </header>
+        <div class="window__body">
+          <dl class="controls">
+            <div><dt><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> or arrows</dt><dd>Walk</dd></div>
+            <div><dt><kbd>Shift</kbd></dt><dd>Run</dd></div>
+            <div><dt><kbd>E</kbd> <kbd>Space</kbd></dt><dd>Talk, read signs, enter buildings</dd></div>
+            <div><dt>Click or tap</dt><dd>Walk to a spot, or straight to a building or person</dd></div>
+            <div><dt><kbd>M</kbd></dt><dd>Map and fast travel</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Close windows</dd></div>
+          </dl>
+          <p class="muted">Visit all seven buildings to complete the village. Your progress is saved in this browser.</p>
+        </div>
+      </div>
+    </div>
+
+    <section class="title" id="title">
+      <div class="title__card">
+        <p class="title__eyebrow">An interactive portfolio</p>
+        <h1 class="title__logo"><span>Hilmi</span><span>Village</span></h1>
+        <p class="title__lede">A small pixel village where every building tells part of Hilmi Hashim's story. Talk to the villagers, explore, and find all seven places.</p>
+        <div class="title__actions">
+          <button class="pbtn pbtn--gold" id="start" type="button" disabled>Start exploring</button>
+          <a class="pbtn" href="../">Back to portfolio</a>
+        </div>
+        <ul class="title__keys">
+          <li><kbd>WASD</kbd> Move</li>
+          <li><kbd>E</kbd> Interact</li>
+          <li><kbd>M</kbd> Map</li>
+          <li class="hide-touch"><kbd>Shift</kbd> Run</li>
+        </ul>
+        <p class="title__loading" id="loading">Drawing the village</p>
+      </div>
+    </section>
+
+    <div class="touch" id="touch" hidden>
+      <div class="stick" id="stick" aria-hidden="true"><div class="stick__knob" id="knob"></div></div>
+      <button class="abtn" id="abtn" type="button" aria-label="Interact">A</button>
+    </div>
+    <div class="toast" id="toast" role="status"></div>
+  </body>
+</html>
