@@ -6,9 +6,11 @@ A static portfolio site with an explorable RPG version, deployed to GitHub Pages
 
 ```
 index.html          Professional site
-css/style.css       Site styles (navy and gold theme)
+css/style.css       Pixel UI: panels, buttons, signs, inventory, day/night theme
 js/content.js       All portfolio content - edit this to update both the site and the game
-js/main.js          Renders site sections from content.js, nav, contact form
+js/main.js          Renders sections from content.js, inventory, XP bar, typewriter, contact form
+js/scene.js         Animated pixel landscapes in the hero and footer (clickable villagers)
+js/pixel.js         Pixel icons, cursors and terrain textures generated from the RPG art engine
 rpg/index.html      Hilmi Village, the interactive RPG
 rpg/art.js          Procedural pixel art: characters, trees, buildings, terrain
 rpg/world.js        Village layout, buildings, NPCs and their dialogue, signs
