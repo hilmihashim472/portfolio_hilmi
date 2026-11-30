@@ -1,9 +1,11 @@
+import './style.css';
+import avatarUrl from '../assets/img/avatar.png';
 import {
   T, FW, FH, G, ROOFS, ICONS, makeCanvas, makeCharacter, makeTree, makeBush, makeRock, makeProps,
   makeBuilding, makeFountain, paintGround, makeCloud, ellipse, mulberry32,
-} from './art.js';
-import { buildWorld, NPCS, SIGNS, SPAWN, W, H } from './world.js';
-import * as C from '../js/content.js';
+} from '../shared/art.js';
+import { buildWorld, NPCS, SIGNS, SPAWN, W, H } from '../shared/world.js';
+import * as C from '../shared/content.js';
 
 /* ================================================================== */
 /* Setup                                                               */
@@ -74,11 +76,11 @@ const STORE_KEY = 'hilmi-village-visited';
 let visited = new Set();
 try {
   visited = new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]'));
-} catch {}
+} catch { /* storage unavailable (e.g. private mode): keep defaults */ }
 const saveVisited = () => {
   try {
     localStorage.setItem(STORE_KEY, JSON.stringify([...visited]));
-  } catch {}
+  } catch { /* storage unavailable (e.g. private mode): keep defaults */ }
 };
 
 let state = 'title';
@@ -929,7 +931,7 @@ const SECTION = {
     anchor: 'about',
     body: () => `
       <div class="about">
-        <img class="about__avatar" src="../assets/img/avatar.png" alt="Pixel portrait of Hilmi" width="96" height="96" />
+        <img class="about__avatar" src="${avatarUrl}" alt="Pixel portrait of Hilmi" width="96" height="96" />
         <div>
           <h3>${esc(P.name)}</h3>
           <p class="muted">${esc(P.role)}</p>
@@ -1036,7 +1038,7 @@ const SECTION = {
       <div class="links">
         <a href="${esc(P.github)}" target="_blank" rel="noopener">GitHub</a>
         <a href="${esc(P.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="../">Professional site</a>
+        <a href="../index.html">Professional site</a>
       </div>`,
   },
 };
@@ -1087,7 +1089,7 @@ function openPanel(id) {
   $('panel-title').textContent = b.name;
   $('panel-body').innerHTML = s.body();
   $('panel-body').scrollTop = 0;
-  $('panel-link').href = `../#${s.anchor}`;
+  $('panel-link').href = `../index.html#${s.anchor}`;
   openModalById('panel');
   if (!visited.has(id)) {
     visited.add(id);

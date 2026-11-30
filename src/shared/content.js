@@ -1,5 +1,7 @@
 // Single source of truth for portfolio content.
-// Used by both the professional site (js/main.js) and the RPG (rpg/game.js).
+// Used by both the professional site (src/site/main.js) and the RPG (src/rpg/main.js).
+
+import rpgPreviewUrl from '../assets/img/rpg-preview.png';
 
 export const profile = {
   name: 'Hilmi Hashim',
@@ -79,9 +81,9 @@ export const projects = [
     kind: 'Featured',
     desc: 'This portfolio as an explorable top-down RPG. Written from scratch in vanilla JavaScript with a custom tile engine, procedurally drawn pixel art, collision, NPC dialogue, a minimap and touch controls.',
     tags: ['JavaScript', 'Canvas API', 'Game design'],
-    link: './rpg/',
+    link: './rpg/index.html',
     linkLabel: 'Play in browser',
-    image: './assets/img/rpg-preview.png',
+    image: rpgPreviewUrl,
   },
   {
     title: 'Portfolio Website',

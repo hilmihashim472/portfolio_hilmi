@@ -3,8 +3,8 @@
 // stars and fireflies are animated on top.
 import {
   T, FW, FH, G, makeCanvas, makeCharacter, makeTree, makeBush, makeBuilding, makeProps, paintGround, ellipse, mulberry32,
-} from '../rpg/art.js';
-import { NPCS } from '../rpg/world.js';
+} from '../shared/art.js';
+import { NPCS } from '../shared/world.js';
 
 const PLAYER = { hair: '#3d3b40', skin: '#efc08e', top: '#a9b8c6', inner: '#1d1c22', pants: '#2c3550', shoes: '#1a1820' };
 const pal = (id) => NPCS.find((n) => n.id === id).pal;

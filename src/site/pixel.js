@@ -1,6 +1,6 @@
 // Pixel helpers for the site: icons, cursors and tiling terrain textures.
 // Terrain reuses the RPG's own tile painter so the site and the game match.
-import { G, T, ICONS, makeCanvas, paintGround, mulberry32, makeProps } from '../rpg/art.js';
+import { G, T, ICONS, makeCanvas, paintGround, mulberry32, makeProps } from '../shared/art.js';
 
 export const PIX = {
   ...ICONS,

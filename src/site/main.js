@@ -1,7 +1,8 @@
-import { profile, stats, experience, education, skills, projects, achievements } from './content.js';
+import './style.css';
+import { profile, stats, experience, education, skills, projects, achievements } from '../shared/content.js';
 import { installTheme, iconURL } from './pixel.js';
 import { Scene } from './scene.js';
-import { makeBuilding } from '../rpg/art.js';
+import { makeBuilding } from '../shared/art.js';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) =>
@@ -365,13 +366,13 @@ function setNight(on, save = true) {
   if (save) {
     try {
       localStorage.setItem('hh-night', on ? '1' : '0');
-    } catch {}
+    } catch { /* storage unavailable (e.g. private mode): keep defaults */ }
   }
 }
 let night = false;
 try {
   night = localStorage.getItem('hh-night') === '1';
-} catch {}
+} catch { /* storage unavailable (e.g. private mode): keep defaults */ }
 setNight(night, false);
 themeBtn.addEventListener('click', () => setNight(!document.body.classList.contains('is-night')));
 

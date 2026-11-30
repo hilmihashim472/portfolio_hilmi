@@ -6,12 +6,11 @@
     <title>Hilmi Village | Interactive Portfolio</title>
     <meta name="description" content="Explore Hilmi Hashim's portfolio as a small pixel-art village. Built from scratch in vanilla JavaScript." />
     <meta name="theme-color" content="#0b1020" />
-    <link rel="icon" type="image/png" href="../assets/img/avatar.png" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="./game.css" />
-    <script type="module" src="./game.js"></script>
+    <script type="module" src="/src/rpg/main.js"></script>
   </head>
   <body>
     <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -38,7 +37,7 @@
       <nav class="hud__btns" aria-label="Game menu">
         <button class="hbtn" id="btn-map" type="button" title="Map (M)"><svg><use href="#i-map"/></svg><span>Map</span></button>
         <button class="hbtn" id="btn-help" type="button" title="Controls (H)"><svg><use href="#i-help"/></svg><span>Help</span></button>
-        <a class="hbtn" href="../" title="Back to the portfolio"><svg><use href="#i-exit"/></svg><span>Exit</span></a>
+        <a class="hbtn" href="../index.html" title="Back to the portfolio"><svg><use href="#i-exit"/></svg><span>Exit</span></a>
       </nav>
     </header>
 
@@ -63,7 +62,7 @@
         <div class="window__body" id="panel-body"></div>
         <footer class="window__foot">
           <span class="hide-touch"><kbd>Esc</kbd> to keep exploring</span>
-          <a id="panel-link" href="../">View on the main site</a>
+          <a id="panel-link" href="../index.html">View on the main site</a>
         </footer>
       </div>
     </div>
@@ -114,7 +113,7 @@
         <p class="title__lede">A small pixel village where every building tells part of Hilmi Hashim's story. Talk to the villagers, explore, and find all seven places.</p>
         <div class="title__actions">
           <button class="pbtn pbtn--gold" id="start" type="button" disabled>Start exploring</button>
-          <a class="pbtn" href="../">Back to portfolio</a>
+          <a class="pbtn" href="../index.html">Back to portfolio</a>
         </div>
         <ul class="title__keys">
           <li><kbd>WASD</kbd> Move</li>
